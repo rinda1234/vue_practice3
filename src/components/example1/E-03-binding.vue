@@ -5,13 +5,13 @@
   </div>
 </template>
 
-<script>
-export default {
-  name: "E03Binding",
-  data() {
-    return {
-      message: "Hello Vue"
-    };
-  }
-};
+<script setup>
+
+import { ref } from 'vue'
+
+defineOptions({
+  name: 'E03Binding'
+})
+const message = ref('Hello Vue');
+
 </script>

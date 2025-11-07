@@ -2,24 +2,21 @@
   <div>{{ fullName }}</div>
 </template>
 
-<script>
-export default {
-  name: "E02Reactive",
-  data() {
-    return {
-      firstName: "Kyungsu",
-      lastName: "Lee"
-    };
-  },
-  mounted() {
-    setTimeout(() => {
-      this.firstName = "KSL";
-    }, 2000);
-  },
-  computed: {
-    fullName() {
-      return this.firstName + " " + this.lastName;
-    }
-  }
-};
+<script setup>
+
+import { ref, onMounted, computed } from 'vue';
+defineOptions({
+  name: 'E02Reactive'
+})
+const firstName = ref('Kyungsu');
+const lastName = ref('Lee');
+
+onMounted(() => {
+  setTimeout(() => {
+    firstName.value = 'KSL';
+  }, 2000);
+});
+
+const fullName = computed(() => `${firstName.value} ${lastName.value}`);
+
 </script>

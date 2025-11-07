@@ -2,18 +2,16 @@
   <div>Hello, {{ message }}</div>
 </template>
 
-<script>
-export default {
-  name: "E01Instance",
-  data() {
-    return {
-      message: "Vue!"
-    };
-  }
-};
+<script setup>
+
+import {ref} from 'vue';
+defineOptions({
+  name: 'E01Instance'
+})
+const message = ref('Vue!');
 </script>
 
-<style scoped>
+<style>
 div {
   color: blue;
 }

@@ -8,23 +8,17 @@
   </div>
 </template>
 
-<script>
+<script setup>
 import ChildComponent from './ChildComponent.vue';
+import {ref} from "vue";
 
-export default {
-  name: "E05ParentComponent",
-  data() {
-    return {
-      parentMessage: 'Hello from parent'
-    };
-  },
-  methods: {
-    handleEvent(payload) {
-      console.log(payload);
-    }
-  },
-  components: {
-    ChildComponent
-  }
-};
+defineOptions({
+  name: 'E05ParentComponent'
+})
+
+const parentMessage = ref('Hello from parent')
+
+function handleEvent (payload) {
+  console.log(payload);
+}
 </script>

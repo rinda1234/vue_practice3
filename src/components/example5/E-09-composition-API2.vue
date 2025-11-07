@@ -1,13 +1,10 @@
-<script>
-export default {
-  name: 'E09CompositionApi'
-}
-</script>
-
 
 <script setup>
 import { ref, computed, watch, onBeforeMount, onMounted, onBeforeUpdate, onUpdated, onBeforeUnmount, onUnmounted, defineProps } from 'vue';
 
+defineOptions({
+  name: 'E09CompositionApi'
+})
 // props 정의
 const props = defineProps({
   title: {

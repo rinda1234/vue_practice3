@@ -11,13 +11,11 @@
   </div>
 </template>
 
-<script>
+<script setup>
 import ChildComponent2 from "@/components/example4/ChildComponent2.vue";
+import {inject} from "vue";
 
-export default {
-  components: {ChildComponent2},
-  inject: ['sharedMessage']
-};
+const sharedMessage = inject("sharedMessage");
 </script>
 
 
